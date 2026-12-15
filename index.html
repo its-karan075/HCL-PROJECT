@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Player Performance Dashboard</title>
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IPL</div>
+        <div>
+          <h1 class="brand-title">IPL Player Performance Dashboard</h1>
+          <p class="brand-subtitle">Multi-season batting, bowling &amp; phase impact analytics (2020–2025)</p>
+        </div>
+      </div>
+
+      <nav class="view-tabs" aria-label="Dashboard views">
+        <button class="tab-btn active" data-view="overview" type="button">Overview</button>
+        <button class="tab-btn" data-view="player" type="button">Player Deep-Dive</button>
+        <button class="tab-btn" data-view="compare" type="button">Head-to-Head</button>
+      </nav>
+    </header>
+
+    <section class="filter-bar" aria-label="Filters">
+      <div class="filter-group">
+        <label for="seasonFilter">Season</label>
+        <select id="seasonFilter">
+          <option value="ALL">All Seasons (2020–2025)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="teamFilter">Franchise</label>
+        <select id="teamFilter">
+          <option value="ALL">All Franchises</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="roleFilter">Role</label>
+        <select id="roleFilter">
+          <option value="ALL">All Roles</option>
+        </select>
+      </div>
+
+      <div class="filter-group search-group">
+        <label for="searchInput">Search Player</label>
+        <input id="searchInput" type="search" placeholder="Search by name or team code..." />
+      </div>
+
+      <button id="resetFiltersBtn" class="btn-secondary" type="button">Reset</button>
+    </section>
+
+    <main id="mainContent" class="main-content">
+      <!-- Dynamic view rendered by src/app.js -->
+    </main>
+
+    <footer class="app-footer">
+      <span>IPL Player Performance Dashboard &middot; Analytics Engine</span>
+      <span id="footerSummary">Loading dataset...</span>
+    </footer>
+  </div>
+
+  <div id="chartTooltip" class="chart-tooltip" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

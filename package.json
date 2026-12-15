@@ -1,0 +1,13 @@
+{
+  "name": "ipl-player-performance-dashboard",
+  "version": "1.0.0",
+  "description": "Interactive IPL Player Performance Dashboard with season trends, phase splits, and head-to-head comparison.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/analytics.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
